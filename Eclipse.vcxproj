@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{9C17ACBE-A97E-4B12-B46E-4B2709BCE95D}</ProjectGuid>
+    <RootNamespace>Eclipse</RootNamespace>
+    <WindowsTargetPlatformVersion Condition="'$(WindowsTargetPlatformVersion)' == ''">10.0.19041.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildProjectDirectory)\build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\build\obj\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>ProjectEclipse</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir)shader-bytecode;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;shell32.lib;ole32.lib;uuid.lib;windowscodecs.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Platform\Main.cpp" />
+    <ClCompile Include="src\Game\Stage.cpp" />
+    <ClCompile Include="src\Game\CampaignSave.cpp" />
+    <ClCompile Include="src\Game\Combat.cpp" />
+    <ClCompile Include="src\Game\Boss.cpp" />
+    <ClCompile Include="src\Render\Renderer.cpp" />
+    <ClCompile Include="src\Render\CharacterModel.cpp" />
+    <ClCompile Include="src\Render\CharacterRenderer.cpp" />
+    <ClInclude Include="src\Render\CharacterModel.h" />
+    <ClInclude Include="src\Render\SkeletalAnimation.h" />
+    <ClInclude Include="src\Render\PlayerSkeletalPose.h" />
+    <ClInclude Include="src\Render\GltfJson.h" />
+    <ClInclude Include="src\Render\CharacterRenderer.h" />
+    <ClCompile Include="src\Render\StageArt.cpp" />
+    <ClCompile Include="src\Render\PlayerSprite.cpp" />
+    <ClCompile Include="src\Render\EnemySprites.cpp" />
+    <ClInclude Include="src\Render\EnemySprites.h" />
+    <ClInclude Include="src\Render\GuardianSprites.h" />
+    <ClInclude Include="src\Render\EnemyAnimation.h" />
+    <ClCompile Include="src\Render\PngTexture.cpp" />
+    <ClCompile Include="src\Render\ForestArt.cpp" />
+    <ClCompile Include="src\Render\ForestTextures.cpp" />
+    <ClInclude Include="src\Platform\Keyboard.h" />
+    <ClInclude Include="src\Platform\FrameStats.h" />
+    <ClInclude Include="src\Platform\WorldPanel.h" />
+    <ClInclude Include="src\Platform\TitleMenu.h" />
+    <ClInclude Include="src\Platform\CampaignPresentation.h" />
+    <ClInclude Include="src\Game\Stage.h" />
+    <ClInclude Include="src\Game\StageData.h" />
+    <ClInclude Include="src\Game\Item.h" />
+    <ClInclude Include="src\Game\Inventory.h" />
+    <ClInclude Include="src\Game\Equipment.h" />
+    <ClInclude Include="src\Game\Growth.h" />
+    <ClInclude Include="src\Game\Combat.h" />
+    <ClInclude Include="src\Game\Boss.h" />
+    <ClInclude Include="src\Game\Campaign.h" />
+    <ClInclude Include="src\Game\CampaignSave.h" />
+    <ClInclude Include="src\Render\Renderer.h" />
+    <ClInclude Include="src\Render\MultisampleScene.h" />
+    <ClInclude Include="src\Render\StageArt.h" />
+    <ClInclude Include="src\Render\RenderLayout.h" />
+    <ClInclude Include="src\Render\ShaderBytecode.h" />
+    <ClInclude Include="src\Render\PlayerSprite.h" />
+    <ClInclude Include="src\Render\PlayerAnimation.h" />
+    <ClInclude Include="src\Render\PngTexture.h" />
+    <ClInclude Include="src\Render\Flora.inl" />
+    <ClInclude Include="src\Render\ForestArt.h" />
+    <ClInclude Include="src\Render\ForestTextures.h" />
+    <ClInclude Include="assets\shaders\StageCapacity.h" />
+    <None Include="assets\shaders\Cube.hlsl" />
+    <EclipseShader Include="VSMain;VSStage;VSOverlay;VSSprite;VSMagic;VSFlora;VSForest;VSCharacter;VSContact;VSEnemy"><Profile>vs_5_0</Profile></EclipseShader>
+    <EclipseShader Include="PSMain;PSOverlay;PSPlayerHD;PSMagic;PSFlora;PSForest;PSCharacter;PSContact;PSGuardian"><Profile>ps_5_0</Profile></EclipseShader>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <PropertyGroup>
+    <EclipseFxc>$(WindowsSdkDir)bin\$(WindowsTargetPlatformVersion)\x64\fxc.exe</EclipseFxc>
+    <EclipseShaderSource>$(MSBuildProjectDirectory)\assets\shaders\Cube.hlsl</EclipseShaderSource>
+  </PropertyGroup>
+  <Target Name="BuildEmbeddedShaders" BeforeTargets="ClCompile"
+          Inputs="$(EclipseShaderSource);$(MSBuildProjectDirectory)\assets\shaders\StageCapacity.h;$(MSBuildProjectFullPath);$(EclipseFxc)"
+          Outputs="@(EclipseShader->'$(IntDir)shader-bytecode\%(Identity).bytecode.h')">
+    <Error Condition="!Exists('$(EclipseFxc)')" Text="Windows SDK shader compiler was not found at $(EclipseFxc)." />
+    <MakeDir Directories="$(IntDir)shader-bytecode" />
+    <Exec Command="&quot;$(EclipseFxc)&quot; /nologo /Ges /O1 /T %(EclipseShader.Profile) /E %(EclipseShader.Identity) /Fh &quot;$(IntDir)shader-bytecode\%(EclipseShader.Identity).bytecode.h&quot; /Vn %(EclipseShader.Identity) &quot;$(EclipseShaderSource)&quot;" />
+  </Target>
+  <Target Name="CopyFloraAtlas" AfterTargets="Build"
+          Condition="Exists('$(MSBuildProjectDirectory)\assets\flora_processed\flora_atlas.png')">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\assets\flora_processed\flora_atlas.png"
+          DestinationFolder="$(OutDir)assets\flora_processed" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyMagicAtlas" AfterTargets="Build"
+          Condition="Exists('$(MSBuildProjectDirectory)\assets\effects_processed\pink_magic_atlas.png')">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\assets\effects_processed\pink_magic_atlas.png"
+          DestinationFolder="$(OutDir)assets\effects_processed" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyHdPlayerAtlas" AfterTargets="Build">
+    <ItemGroup>
+      <HdPlayerAtlas Include="$(MSBuildProjectDirectory)\assets\player_hd_v226_processed\player_atlas.png;$(MSBuildProjectDirectory)\assets\player_hd_v226_processed\player_atlas.bin" />
+      <FileWrites Include="@(HdPlayerAtlas->'$(OutDir)assets\player_hd_v226_processed\%(Filename)%(Extension)')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HdPlayerAtlas)" DestinationFolder="$(OutDir)assets\player_hd_v226_processed" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="TrackEmbeddedShaders" BeforeTargets="ClCompile" DependsOnTargets="BuildEmbeddedShaders">
+    <ItemGroup>
+      <FileWrites Include="@(EclipseShader->'$(IntDir)shader-bytecode\%(Identity).bytecode.h')" />
+    </ItemGroup>
+  </Target>
+  <Target Name="CopyPlayerAtlas" AfterTargets="Build">
+    <ItemGroup>
+      <PlayerAtlas Include="$(MSBuildProjectDirectory)\assets\player_processed\player_atlas.png;$(MSBuildProjectDirectory)\assets\player_processed\player_atlas.bin" />
+      <FileWrites Include="@(PlayerAtlas->'$(OutDir)assets\player_processed\%(Filename)%(Extension)')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PlayerAtlas)" DestinationFolder="$(OutDir)assets\player_processed" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyForestAtlas" AfterTargets="Build">
+    <ItemGroup>
+      <ForestAtlas Include="$(MSBuildProjectDirectory)\assets\forest_processed\forest_atlas.png;$(MSBuildProjectDirectory)\assets\forest_processed\forest_atlas.bin" />
+      <FileWrites Include="@(ForestAtlas->'$(OutDir)assets\forest_processed\%(Filename)%(Extension)')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ForestAtlas)" DestinationFolder="$(OutDir)assets\forest_processed" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopySkeletalModel" AfterTargets="Build"
+          Condition="Exists('$(MSBuildProjectDirectory)\assets\player_3d\phase13\player_phase13.glb')">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\assets\player_3d\phase13\player_phase13.glb"
+          DestinationFolder="$(OutDir)assets\player_3d\phase13" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyCharacterModel" AfterTargets="Build"
+          Condition="Exists('$(MSBuildProjectDirectory)\assets\player_3d\v9\player_v9.glb')">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\assets\player_3d\v9\player_v9.glb"
+          DestinationFolder="$(OutDir)assets\player_3d\v9" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyPhase14Atlases" AfterTargets="Build">
+    <ItemGroup>
+      <RuinsAtlas Include="$(MSBuildProjectDirectory)\assets\ruins_processed\forest_atlas.png;$(MSBuildProjectDirectory)\assets\ruins_processed\forest_atlas.bin" />
+      <CastleAtlas Include="$(MSBuildProjectDirectory)\assets\castle_processed\forest_atlas.png;$(MSBuildProjectDirectory)\assets\castle_processed\forest_atlas.bin" />
+    </ItemGroup>
+    <Copy SourceFiles="@(RuinsAtlas)" DestinationFolder="$(OutDir)assets\ruins_processed" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(CastleAtlas)" DestinationFolder="$(OutDir)assets\castle_processed" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyEnemyAtlas" AfterTargets="Build">
+    <ItemGroup>
+      <EnemyAtlas Include="$(MSBuildProjectDirectory)\assets\enemies_processed\enemy_atlas.png;$(MSBuildProjectDirectory)\assets\enemies_processed\enemy_atlas.bin" />
+    </ItemGroup>
+    <Copy SourceFiles="@(EnemyAtlas)" DestinationFolder="$(OutDir)assets\enemies_processed" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyGuardianAtlas" AfterTargets="Build">
+    <ItemGroup>
+      <BossAtlas Include="$(MSBuildProjectDirectory)\assets\boss_processed\royal_guardian\boss_atlas.png;$(MSBuildProjectDirectory)\assets\boss_processed\royal_guardian\boss_atlas.bin" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BossAtlas)" DestinationFolder="$(OutDir)assets\boss_processed\royal_guardian" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyPhase174Character" AfterTargets="Build"
+          Condition="Exists('$(MSBuildProjectDirectory)\assets\player_3d\phase174\player_phase174.glb')">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\assets\player_3d\phase174\player_phase174.glb"
+          DestinationFolder="$(OutDir)assets\player_3d\phase174" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyPhase176Character" AfterTargets="Build"
+          Condition="Exists('$(MSBuildProjectDirectory)\assets\player_3d\phase176\player_phase176.glb')">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\assets\player_3d\phase176\player_phase176.glb"
+          DestinationFolder="$(OutDir)assets\player_3d\phase176" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyPhase18UiArt" AfterTargets="Build">
+    <ItemGroup><Phase18UiArt Include="$(MSBuildProjectDirectory)\assets\ui18\*.bmp" /></ItemGroup>
+    <Copy SourceFiles="@(Phase18UiArt)" DestinationFolder="$(OutDir)assets\ui18" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
+
+
+
+
+
+
+
+
